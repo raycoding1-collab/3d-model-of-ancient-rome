@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rome in AD 320</title>
+<meta name="claude:search" content="Eleven large pictures of ancient Rome in AD 320, rendered from a 3D model of the whole city: the Colosseum, a chariot race, Forum, Pantheon, Tiber Island and the city by night. Each picture opens the live model at that spot, where you can fly around, walk the streets, move the sun or take a tour. Also: ancient Rome reconstruction, virtual tour, picture gallery.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--red:#7c2018;--deep:#4c120e;--gold:#d9a441;--ink:#fbf0da;--soft:#f0cfab}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--red);color:var(--ink);font:17px/1.5 "Alegreya Sans",Candara,"Gill Sans",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Forum,"Palatino Linotype",Palatino,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:inherit;font-weight:500;border:0;min-height:44px;padding:0 18px;cursor:pointer;background:var(--deep);color:var(--ink)}
+button:hover{background:#651a14}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button.go{background:var(--gold);color:#33130a}button.go:hover{background:#ecbb5c}
+img{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--deep)}
+.shot{display:block;padding:0;width:100%;background:none;cursor:zoom-in}
+header{position:relative}
+header .t{position:absolute;left:clamp(20px,4vw,64px);top:clamp(18px,3.4vw,60px);color:#43100c}
+h1{font-size:clamp(34px,6.4vw,104px)}
+header .t p{font-size:clamp(16px,1.7vw,24px);margin-top:.3em;font-weight:500}
+.bar{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-content:space-between;padding:22px clamp(16px,4vw,64px)}
+.bar p{max-width:62ch;font-size:19px;line-height:1.4}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,4vw,60px) clamp(12px,1.6vw,26px);padding:0 0 clamp(36px,5vw,72px)}
+figure{margin:0}figure.wide{grid-column:1/-1}
+figcaption{display:flex;gap:10px 24px;justify-content:space-between;align-items:start;padding:16px clamp(16px,4vw,64px) 0}
+figure:not(.wide) figcaption{padding-inline:clamp(16px,2vw,32px)}
+h2{font-size:clamp(25px,2.7vw,40px)}figcaption p{color:var(--soft);max-width:58ch;margin-top:5px}
+figcaption button{flex:none;white-space:nowrap}
+footer{background:var(--deep);padding:clamp(30px,4.5vw,64px) clamp(16px,4vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px 48px}
+footer h2{font-size:clamp(27px,3.1vw,44px)}footer p{max-width:68ch}footer p+p{margin-top:12px}
+#big,#live{position:fixed;inset:0;z-index:5;background:#120604}
+#big[hidden],#live[hidden]{display:none}
+#big{display:grid;grid-template-rows:minmax(0,1fr) auto}
+#big img{width:100%;height:100%;object-fit:contain;aspect-ratio:auto;background:none}
+#big div{display:flex;gap:8px;align-items:center;padding:10px 14px;background:var(--red)}#big b{font:400 21px/1.1 Forum,serif;flex:1}
+#live iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}figcaption{flex-direction:column}footer{grid-template-columns:minmax(0,1fr)}
+ header .t{position:static;padding:22px 16px 18px;color:var(--ink)}header{display:flex;flex-direction:column}h1{font-size:44px}.bar button{width:100%}#big b{font-size:17px}#big button{padding:0 13px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="t"><h1>Rome in AD 320</h1><p>The city on its 1,072nd birthday, 21 April</p></div>
+  <button class="shot" data-i="0" aria-label="Enlarge: the city at golden hour"><img src="pictures/small/01_city_at_golden_hour.jpg" srcset="pictures/small/01_city_at_golden_hour.jpg 1600w,pictures/01_city_at_golden_hour.jpg 3840w" sizes="100vw" width="3840" height="2160" alt="The Colosseum at golden hour, with red-roofed houses all around it and temples and hills behind"></button>
+</header>
+<div class="bar"><p>Every picture here was taken inside one 3D model of the whole walled city, built at full size. Select a picture to enlarge it, or go and stand there yourself.</p><button class="go" data-go="city">Open the 3D model</button></div>
+<main id="m"></main>
+<footer><h2>What is known and what is invented</h2><div><p>The great buildings follow the archaeological map of the city and are built at full size. Their colours, statues and missing upper parts follow the usual reconstructions, and some are guesses.</p><p>The 15,104 ordinary houses are invented to fill the streets between, because the plan of most of them is lost. The people, the chariots and the fighters are there to give scale and life.</p></div></footer>
+<div id="big" role="dialog" aria-modal="true" aria-label="Enlarged picture" hidden><img alt=""><div><b></b><button id="pv" aria-label="Previous picture">‹</button><button id="nx" aria-label="Next picture">›</button><button id="cl">Close</button></div></div>
+<div id="live" hidden></div>
+<script>
+{
+// file, title, place in the model, caption, description, full width
+const P = [
+  ['01_city_at_golden_hour', 'The city at golden hour', 'city', '', 'The Colosseum at golden hour, with red-roofed houses all around it and temples and hills behind'],
+  ['12_colosseum_by_night', 'The Colosseum by night', 'night', 'Torches ring the square and lamps burn in the windows. Suetonius says Domitian put on hunts and fights after dark.', 'The Colosseum lit by torches at night, with lamplit windows across the city', 1],
+  ['03_colosseum_arena', 'Inside the Colosseum', 'arena', 'Some 50,000 seats, filled by rank: senators in white at the front, the poor at the very top.', 'The arena and packed stands of the Colosseum under a blue sky'],
+  ['05_chariot_race', 'Chariot race in the Circus Maximus', 'circus', 'Red, White, Green and Blue teams run seven laps in front of 150,000 people or more.', 'Four-horse chariots racing past packed stands'],
+  ['08_inside_the_pantheon', 'Inside the Pantheon', 'oculus', 'The only light is the sun, falling through an open eye 8.8 metres wide and moving across the room all day.', 'A shaft of sunlight falling through the dome of the Pantheon', 1],
+  ['06_roman_forum', 'The Roman Forum', 'forum', 'Half past seven in the morning, looking towards the speakers’ platform, the Arch of Severus and the Capitol.', 'The Roman Forum in morning light, with basilicas on both sides and the Temple of Jupiter on the hill'],
+  ['09_temple_of_jupiter', 'Temple of Jupiter', 'jupiter', 'The chief temple of the Roman state, just after sunrise. Its roof tiles were gilded.', 'The Temple of Jupiter with a red pediment and a gilded four-horse chariot on the roof'],
+  ['10_tiber_island_at_sunset', 'Tiber Island at sunset', 'marcellus', 'The healing god’s island, with the Theatre of Marcellus behind it and Jupiter’s temple on the hill.', 'Tiber Island and its two bridges at sunset, with the Theatre of Marcellus behind', 1],
+  ['07_pantheon', 'The Pantheon', 'pantheon', 'Still the largest dome of unreinforced concrete ever built, about AD 126.', 'The Pantheon with its gilded dome and columned porch'],
+  ['11_arch_of_constantine', 'Arch of Constantine', 'constantine', 'Only five years old here. The arch still stands today, without the bronze chariot shown on top.', 'The Arch of Constantine beside the Colosseum in late afternoon light'],
+  ['02_the_whole_city', 'The heart of the city', 'city', 'Looking north from above the Aventine: the Circus Maximus below, the palaces above it, the Colosseum on the right.', 'An aerial view across central Rome from the Circus Maximus to the Colosseum', 1],
+];
+const $ = s => document.querySelector(s), big = $('#big'), live = $('#live'); let at = 0, back = null;
+$('#m').innerHTML = P.slice(1).map(([f, t, id, c, alt, w], i) => `<figure${w ? ' class="wide"' : ''}><button class="shot" data-i="${i + 1}" aria-label="Enlarge: ${t}"><img loading="lazy" src="pictures/small/${f}.jpg" srcset="pictures/small/${f}.jpg 1600w,pictures/${f}.jpg 3840w" sizes="${w ? '100vw' : '(max-width:760px) 100vw,50vw'}" width="3840" height="2160" alt="${alt}"></button><figcaption><div><h2>${t}</h2><p>${c}</p></div><button data-go="${id}" aria-label="Stand here in the 3D model: ${t}">Stand here</button></figcaption></figure>`).join('');
+const show = i => { at = (i + P.length) % P.length; const [f, t, , , alt] = P[at]; big.querySelector('img').src = `pictures/${f}.jpg`; big.querySelector('img').alt = alt; big.querySelector('b').textContent = t; big.hidden = false; };
+const lock = v => { document.body.style.overflow = v ? 'hidden' : ''; }, shut = () => { big.hidden = true; lock(false); back?.focus(); };
+const leave = () => { live.replaceChildren(); live.hidden = true; lock(false); back?.focus(); };
+addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.i) { back = b; lock(true); show(+b.dataset.i); $('#cl').focus(); }
+  if (b.dataset.go) { back = b; lock(true); const f = document.createElement('iframe'); f.name = 'rome-model'; f.title = '3D model of Rome in AD 320'; f.allow = 'fullscreen'; f.src = 'model.html#' + b.dataset.go; live.replaceChildren(f); live.hidden = false; f.onload = () => f.focus(); } });
+$('#pv').onclick = () => show(at - 1); $('#nx').onclick = () => show(at + 1); $('#cl').onclick = shut; big.querySelector('img').onclick = shut;
+addEventListener('keydown', e => { if (big.hidden) return; if (e.key === 'Escape') shut(); if (e.key === 'ArrowRight') show(at + 1); if (e.key === 'ArrowLeft') show(at - 1); });
+addEventListener('message', e => { if (e.data === 'rome:pictures' && !live.hidden) leave(); });
+}
+</script>
+</body>
+</html>

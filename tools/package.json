@@ -1,0 +1,6 @@
+{
+  "name": "rome-tools",
+  "private": true,
+  "description": "Render and check scripts for the Rome model. The page itself needs no build step.",
+  "dependencies": { "playwright": "1.63.0", "three": "0.170.0" }
+}
